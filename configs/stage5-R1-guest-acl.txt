@@ -1,0 +1,11 @@
+enable
+configure terminal
+ip access-list extended GUEST-IN
+ permit udp any eq 68 any eq 67
+ deny ip 10.10.30.0 0.0.0.255 10.0.0.0 0.255.255.255
+ permit ip 10.10.30.0 0.0.0.255 any
+exit
+interface gigabitEthernet 0/0.30
+ ip access-group GUEST-IN in
+end
+copy running-config startup-config

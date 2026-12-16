@@ -1,0 +1,31 @@
+enable
+configure terminal
+hostname SW1
+no ip domain-lookup
+vlan 10
+ name STAFF
+vlan 20
+ name IT
+vlan 30
+ name GUEST
+vlan 99
+ name MANAGEMENT
+exit
+interface range fastEthernet 0/1 - 5
+ switchport mode access
+ switchport access vlan 10
+interface range fastEthernet 0/6 - 10
+ switchport mode access
+ switchport access vlan 20
+interface range fastEthernet 0/11 - 15
+ switchport mode access
+ switchport access vlan 30
+interface gigabitEthernet 0/1
+ switchport mode trunk
+interface vlan 99
+ ip address 10.10.99.2 255.255.255.0
+ no shutdown
+exit
+ip default-gateway 10.10.99.1
+end
+copy running-config startup-config

@@ -1,0 +1,9 @@
+enable
+configure terminal
+interface fastEthernet 0/12
+ description GUEST-WIFI
+ no switchport port-security mac-address sticky
+ switchport port-security maximum 10
+ switchport port-security violation restrict
+end
+copy running-config startup-config

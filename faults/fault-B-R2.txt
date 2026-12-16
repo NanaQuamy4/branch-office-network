@@ -1,0 +1,9 @@
+enable
+configure terminal
+interface gigabitEthernet 0/1
+ description LINK-TO-HQ
+router ospf 1
+ passive-interface gigabitEthernet 0/1
+interface gigabitEthernet 0/0
+ description LAN
+end

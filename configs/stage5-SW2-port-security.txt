@@ -1,0 +1,20 @@
+enable
+configure terminal
+interface range fastEthernet 0/1 - 5
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation shutdown
+interface range fastEthernet 0/11 - 15
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation shutdown
+interface range fastEthernet 0/6 - 10
+ shutdown
+interface range fastEthernet 0/16 - 24
+ shutdown
+interface gigabitEthernet 0/2
+ shutdown
+end
+copy running-config startup-config

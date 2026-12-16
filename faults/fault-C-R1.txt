@@ -1,0 +1,10 @@
+enable
+configure terminal
+interface gigabitEthernet 0/2
+ description TO-ISP
+interface gigabitEthernet 0/0.10
+ description STAFF-GATEWAY
+ no ip nat inside
+interface gigabitEthernet 0/1
+ description LINK-TO-BRANCH
+end
