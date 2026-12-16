@@ -12,7 +12,7 @@ The diagram shows the network before the guest Wi-Fi was added. [See the Wi-Fi](
 
 | Feature | How | Proof |
 | --- | --- | --- |
-| Separate networks for staff, IT, guests and management | VLANs and 802.1Q trunks | [VLAN table](screenshots/stage1-vlan-brief.png) |
+| Separate networks for staff, IT, guests and management | VLANs and 802.1Q trunks | [VLAN table](screenshots/stage1-vlan-brief.png), [no route between VLANs yet](screenshots/stage1-ping-tests.png) |
 | Traffic between networks | Router-on-a-stick | [Router ports](screenshots/stage2-router-interfaces.png) |
 | Automatic addresses | DHCP on each router | [Ping between VLANs](screenshots/stage2-routing-ping.png) |
 | Two offices that learn each other's networks | OSPF, area 0 | [Before](screenshots/stage3-before-ospf.png), [after](screenshots/stage3-after-ospf.png), [routes](screenshots/stage3-ospf-routes.png) |
@@ -55,7 +55,7 @@ The diagram shows the network before the guest Wi-Fi was added. [See the Wi-Fi](
 
 | Problem | How it was found | Fix |
 | --- | --- | --- |
-| No PC could reach the web server | Pinged one hop at a time from R1. The ISP router replied and the server did not, while the server could reach the ISP router | Corrected the server's IP settings (the exact setting was not recorded) |
+| No PC could reach the web server | Pinged one hop at a time from R1. The ISP router replied and the server did not, while the server could reach the ISP router | Corrected the server's IP settings (the exact setting was not recorded). [Before and after](screenshots/stage4-fault-before-after.png) |
 | A branch guest was blocked, but by a timeout and not by the access list | Compared it with the head office guest, where the router itself sent the refusal | Corrected the PC's IP settings (the exact setting was not recorded), then retested |
 | SSH asked for a password and rejected it | Read back the commands: the admin user still had a placeholder password | Recreated the user on R1 and R2 |
 
@@ -65,14 +65,14 @@ These were added on purpose to a copy of the network. The files are in [faults](
 
 | Complaint | How it was found | Fix |
 | --- | --- | --- |
-| IT lost all access, others were fine | Only VLAN 20 was affected. `show interfaces trunk` listed [10,30,99](screenshots/stage7-faultA-trunk.png) | `switchport trunk allowed vlan add 20` |
-| The branch lost head office and the internet | The link still answered pings, but R2 had no OSPF routes. Gig0/1 was [listed as passive](screenshots/stage7-faultB-passive-interface.png) | `no passive-interface gigabitEthernet 0/1` |
-| Head office staff lost the internet only | Staff could reach the branch, and IT could reach the internet. Staff's gateway was [missing from the NAT inside list](screenshots/stage7-faultC-nat-inside.png) | `ip nat inside` on Gig0/0.10 |
+| IT lost all access, others were fine | Only VLAN 20 was affected. `show interfaces trunk` listed [10,30,99](screenshots/stage7-faultA-trunk.png) | `switchport trunk allowed vlan add 20`. [Before and after](screenshots/stage7-faultA-before-after.png) |
+| The branch lost head office and the internet | The link still answered pings, but R2 had no OSPF routes. Gig0/1 was [listed as passive](screenshots/stage7-faultB-passive-interface.png) | `no passive-interface gigabitEthernet 0/1`. [After](screenshots/stage7-faultB-fixed.png) |
+| Head office staff lost the internet only | Staff could reach the branch, and IT could reach the internet. Staff's gateway was [missing from the NAT inside list](screenshots/stage7-faultC-nat-inside.png) | `ip nat inside` on Gig0/0.10. [Before and after](screenshots/stage7-faultC-before-after.png) |
 
 ## Files
 
 - `branch-office-network.pkt`: the network. Open it in Packet Tracer 9.0 or later.
-- `configs`: the commands for each stage, in order. Replace `CHANGE-ME` with your own password.
+- `configs`: the commands for each stage. Run them in file-name order (stage3a to stage3d must go in that order). Replace `CHANGE-ME` with your own password.
 - `faults`: three faults to practise on.
 - `screenshots`: test results.
 
